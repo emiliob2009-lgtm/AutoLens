@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoLens — type a car, get the full picture</title>
+<meta name="description" content="Safety ratings, recalls, fuel economy and specs for any car, from official U.S. government data. Paste a VIN to decode it.">
+<meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('al-theme');if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" role="banner"><div class="wrap">
+  <a class="logo" href="/" data-link aria-label="AutoLens home"><i aria-hidden="true"></i>AutoLens</a>
+  <nav class="nav" aria-label="Main">
+    <a href="/browse" data-link>Browse</a>
+    <a href="/compare" data-link id="navCmp">Compare</a>
+    <a href="/garage" data-link id="navGar">Garage</a>
+    <button type="button" id="themeBtn" aria-label="Switch colour theme"></button>
+  </nav>
+</div></header>
+<main id="main" tabindex="-1"><div id="app"><p class="wrap" style="padding:60px 16px">Loading AutoLens…</p></div></main>
+<div id="tray"></div>
+<div id="tip" role="tooltip" hidden></div>
+<footer role="contentinfo"><div class="wrap">
+  <nav aria-label="Footer"><a href="/methodology" data-link>Methodology &amp; data sources</a><a href="/about" data-link>About</a><a href="/privacy" data-link>Privacy</a><a href="/terms" data-link>Terms</a><a href="/browse" data-link>Browse</a></nav>
+  <p>Safety ratings, recalls and VIN decoding come from NHTSA; fuel economy from the EPA. Prices, market values and independent crash tests aren’t shown yet. Always verify with the dealer or seller.</p>
+</div></footer>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

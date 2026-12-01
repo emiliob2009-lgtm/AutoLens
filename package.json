@@ -2,6 +2,7 @@
   "name": "autolens",
   "version": "0.1.0",
   "private": true,
+  "engines": { "node": ">=20" },
   "description": "Type a car, get the full picture: safety, specs, fuel economy and recalls from free U.S. government data.",
   "type": "module",
   "scripts": {
