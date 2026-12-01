@@ -4,6 +4,7 @@ import { defineConfig } from 'vitest/config';
 // government APIs. In production the Cloudflare Pages Function in
 // functions/api/[[path]].ts does the same job, plus allow-listing and caching.
 export default defineConfig({
+  plugins: [],
   server: {
     proxy: {
       '/api/vpic': {

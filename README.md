@@ -35,23 +35,23 @@ src/
   styles.css         design system tokens from the spec
   lib/               api adapters, aggregator (vehicle.ts), search, VIN, calculations, router
   pages/             one file per page
-functions/api/[[path]].ts   Cloudflare Pages Function (data proxy)
+server/proxy.ts             data proxy (allow-list + edge cache)
+worker/index.ts             Cloudflare Worker entry (used by wrangler deploy)
+functions/api/[[path]].ts   Pages Function entry (if deployed as Pages)
+wrangler.jsonc              Worker config
 scripts/mock-server.mjs     offline test server with fixture data (testing only)
 tests/                      Vitest unit tests
 ```
 
-## Deploy to Cloudflare Pages (free)
+## Deploy to Cloudflare (free)
 
-1. Sign in at [dash.cloudflare.com](https://dash.cloudflare.com) (a free account works).
-2. Go to **Workers & Pages → Create → Pages → Connect to Git**, and pick `emiliob2009-lgtm/AutoLens`.
-3. Use these build settings:
-   - Framework preset: **None**
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Environment variable: `NODE_VERSION` = `20` (or newer)
-4. Click **Save and Deploy**. Cloudflare finds the `functions/` folder and deploys the data proxy automatically. Your site goes live at `https://<project>.pages.dev`.
+The repo works as either a **Cloudflare Worker** (recommended — this is what "Workers & Pages → Create → Import a repository" makes) or a **Pages** project.
 
-From then on, every push to `main` redeploys the site, and pull requests get preview URLs. You can add a custom domain under the project's **Custom domains** tab.
+**Workers (current setup):** connect the repo, and keep the default deploy command `npx wrangler deploy`. `wrangler.jsonc` builds the site (`npm run build`), serves `dist/`, and runs `worker/index.ts` for `/api/*`. Every push to `main` redeploys. The site lives at `https://autolens.<your-subdomain>.workers.dev`.
+
+**Pages (alternative):** build command `npm run build`, output directory `dist`. The `functions/` folder becomes the data proxy automatically.
+
+Both use the same proxy code in `server/proxy.ts`. A custom domain can be added in the project's **Settings → Domains & Routes**.
 
 ## Develop locally
 
@@ -69,7 +69,7 @@ npm run build && node scripts/mock-server.mjs 4173            # all sources up
 node scripts/mock-server.mjs 4174 --fail=recalls              # simulate an outage
 ```
 
-To run the real Pages Function locally, use `npx wrangler pages dev dist` after building.
+To run the real Worker locally (site + data proxy), use `npx wrangler dev`.
 
 ## Data sources
 
