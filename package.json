@@ -1,0 +1,20 @@
+{
+  "name": "autolens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Type a car, get the full picture: safety, specs, fuel economy and recalls from free U.S. government data.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}
